@@ -6,6 +6,8 @@ Abaqus and CalculiX input files (`.inp`, `.inc`).
 Syntax highlighting extensions for Abaqus usually only color the file. This extension
 tells VS Code what the file contains, so you can jump through a 30,000-line input deck in a click.
 
+![Outline and breadcrumbs for a CalculiX indentation model](images/outline.png)
+
 ## Features
 
 - Every keyword line (`*Node`, `*Element`, `*Nset`, `*Boundary`, ...) shows up as a symbol,
