@@ -1,0 +1,29 @@
+{
+  "name": "abaqus-calculix-outline",
+  "displayName": "Abaqus/CalculiX Outline",
+  "description": "Outline, breadcrumbs and Go to Symbol for Abaqus and CalculiX input files (.inp)",
+  "version": "0.1.0",
+  "publisher": "vandoitruong",
+  "author": "vandoitruong",
+  "license": "MIT",
+  "engines": { "vscode": "^1.60.0" },
+  "categories": ["Programming Languages", "Other"],
+  "keywords": ["abaqus", "calculix", "ccx", "inp", "fem", "finite element", "outline"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/vandoitruong/abaqus-calculix-outline.git"
+  },
+  "bugs": { "url": "https://github.com/vandoitruong/abaqus-calculix-outline/issues" },
+  "activationEvents": ["onLanguage:abaqus", "onLanguage:calculix"],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "abaqus",
+        "aliases": ["Abaqus/CalculiX", "Abaqus", "CalculiX"],
+        "extensions": [".inp", ".inc"],
+        "configuration": "./language-configuration.json"
+      }
+    ]
+  }
+}
