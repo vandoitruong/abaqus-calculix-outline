@@ -2,7 +2,7 @@
   "name": "abaqus-calculix-outline",
   "displayName": "Abaqus/CalculiX Outline",
   "description": "Syntax highlighting, Outline, breadcrumbs and Go to Symbol for Abaqus and CalculiX input files (.inp)",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "vandoitruong",
   "author": "vandoitruong",
   "license": "MIT",
