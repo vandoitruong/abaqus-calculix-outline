@@ -7,7 +7,7 @@
   "author": "vandoitruong",
   "license": "MIT",
   "icon": "icon.png",
-  "galleryBanner": { "color": "#0B1B29", "theme": "dark" },
+  "galleryBanner": { "color": "#0F1E2E", "theme": "dark" },
   "engines": { "vscode": "^1.60.0" },
   "categories": ["Programming Languages", "Other"],
   "keywords": ["abaqus", "calculix", "ccx", "inp", "fem", "finite element", "outline", "syntax highlighting"],
