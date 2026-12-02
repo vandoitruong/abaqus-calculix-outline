@@ -1,14 +1,16 @@
 {
   "name": "abaqus-calculix-outline",
   "displayName": "Abaqus/CalculiX Outline",
-  "description": "Outline, breadcrumbs and Go to Symbol for Abaqus and CalculiX input files (.inp)",
-  "version": "0.1.0",
+  "description": "Syntax highlighting, Outline, breadcrumbs and Go to Symbol for Abaqus and CalculiX input files (.inp)",
+  "version": "0.2.0",
   "publisher": "vandoitruong",
   "author": "vandoitruong",
   "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": { "color": "#0B1B29", "theme": "dark" },
   "engines": { "vscode": "^1.60.0" },
   "categories": ["Programming Languages", "Other"],
-  "keywords": ["abaqus", "calculix", "ccx", "inp", "fem", "finite element", "outline"],
+  "keywords": ["abaqus", "calculix", "ccx", "inp", "fem", "finite element", "outline", "syntax highlighting"],
   "repository": {
     "type": "git",
     "url": "https://github.com/vandoitruong/abaqus-calculix-outline.git"
@@ -22,7 +24,15 @@
         "id": "abaqus",
         "aliases": ["Abaqus/CalculiX", "Abaqus", "CalculiX"],
         "extensions": [".inp", ".inc"],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": { "light": "./icon.png", "dark": "./icon.png" }
+      }
+    ],
+    "grammars": [
+      {
+        "language": "abaqus",
+        "scopeName": "source.abaqus",
+        "path": "./syntaxes/abaqus.tmLanguage.json"
       }
     ]
   }

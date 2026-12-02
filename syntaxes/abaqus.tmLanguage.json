@@ -1,0 +1,137 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Abaqus/CalculiX Input",
+  "scopeName": "source.abaqus",
+  "fileTypes": ["inp", "inc"],
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#keyword-line" },
+    { "include": "#data-line" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.double-asterisk.abaqus",
+      "match": "^\\s*\\*\\*.*$"
+    },
+
+    "keyword-line": {
+      "name": "meta.keyword-line.abaqus",
+      "begin": "^\\s*(\\*)(?!\\*)\\s*([A-Za-z][A-Za-z0-9 \\-]*?)\\s*(?=,|$)",
+      "end": "$",
+      "beginCaptures": {
+        "1": { "name": "punctuation.definition.keyword.abaqus" },
+        "2": { "patterns": [{ "include": "#keyword-name" }] }
+      },
+      "patterns": [
+        { "include": "#parameter" },
+        { "include": "#flag" },
+        { "include": "#comma" }
+      ]
+    },
+
+    "keyword-name": {
+      "patterns": [
+        {
+          "name": "keyword.control.end-block.abaqus",
+          "match": "(?i)\\bEND\\s+(?:STEP|PART|INSTANCE|ASSEMBLY)$"
+        },
+        {
+          "name": "keyword.control.block.abaqus",
+          "match": "(?i)\\b(?:STEP|PART|INSTANCE|ASSEMBLY)$"
+        },
+        {
+          "name": "keyword.control.procedure.abaqus",
+          "match": "(?i)\\b(?:STATIC|DYNAMIC(?:\\s+EXPLICIT)?|FREQUENCY|BUCKLE|HEAT\\s+TRANSFER|COUPLED\\s+TEMPERATURE-DISPLACEMENT|COUPLED\\s+THERMAL-ELECTRICAL|SOILS|VISCO|GEOSTATIC|MODAL\\s+DYNAMIC|STEADY\\s+STATE\\s+DYNAMICS|COMPLEX\\s+FREQUENCY|GREEN|SENSITIVITY|ELECTROMAGNETICS|UNCOUPLED\\s+TEMPERATURE-DISPLACEMENT|CFD)$"
+        },
+        {
+          "name": "keyword.other.output.abaqus",
+          "match": "(?i)\\b(?:OUTPUT|NODE\\s+OUTPUT|ELEMENT\\s+OUTPUT|CONTACT\\s+OUTPUT|ENERGY\\s+OUTPUT|MONITOR|RESTART|NODE\\s+PRINT|EL\\s+PRINT|NODE\\s+FILE|EL\\s+FILE|CONTACT\\s+FILE|CONTACT\\s+PRINT|SECTION\\s+PRINT|ENERGY\\s+PRINT|FACE\\s+PRINT|PRINT)$"
+        },
+        {
+          "name": "keyword.other.material.abaqus",
+          "match": "(?i)\\b(?:MATERIAL|ELASTIC|PLASTIC|DENSITY|CONDUCTIVITY|SPECIFIC\\s+HEAT|EXPANSION|CREEP|HYPERELASTIC|HYPERFOAM|RATE\\s+DEPENDENT|DAMAGE\\s+INITIATION|DAMAGE\\s+EVOLUTION|POROUS\\s+ELASTIC|VISCOELASTIC|DAMPING|DEPVAR|USER\\s+MATERIAL|DEFORMATION\\s+PLASTICITY|CYCLIC\\s+HARDENING|DRUCKER\\s+PRAGER(?:\\s+HARDENING)?|MOHR\\s+COULOMB(?:\\s+HARDENING)?|CRUSHABLE\\s+FOAM(?:\\s+HARDENING)?|CONCRETE\\s+DAMAGED\\s+PLASTICITY|MULLINS\\s+EFFECT|ANISOTROPIC\\s+HYPERELASTIC|SPECIFIC\\s+GAS\\s+CONSTANT|FLUID\\s+CONSTANTS|LATENT\\s+HEAT|ELECTRICAL\\s+CONDUCTIVITY|MAGNETIC\\s+PERMEABILITY)$"
+        },
+        {
+          "name": "keyword.other.interaction.abaqus",
+          "match": "(?i)\\b(?:SURFACE\\s+INTERACTION|SURFACE\\s+BEHAVIOR|CONTACT(?:\\s+PAIR)?|CONTACT\\s+INCLUSIONS|CONTACT\\s+PROPERTY\\s+ASSIGNMENT|FRICTION|COHESIVE\\s+BEHAVIOR|NORMAL\\s+BEHAVIOR|TANGENTIAL\\s+BEHAVIOR|GAP\\s+CONDUCTANCE|GAP\\s+HEAT\\s+GENERATION|TIE|CONTACT\\s+DAMPING|CLEARANCE)$"
+        },
+        {
+          "name": "support.function.load.abaqus",
+          "match": "(?i)\\b(?:BOUNDARY|CLOAD|DLOAD|DSLOAD|DFLUX|CFLUX|FILM|RADIATE|TEMPERATURE|INITIAL\\s+CONDITIONS|PREDEFINED\\s+FIELD|AMPLITUDE|CONNECTOR\\s+MOTION|CONNECTOR\\s+LOAD|MASS\\s+FLOW\\s+RATE)$"
+        },
+        {
+          "name": "storage.type.model.abaqus",
+          "match": "(?i)\\b(?:NODE|NGEN|ELEMENT|NSET|ELSET|SURFACE|EQUATION|MPC|RIGID\\s+BODY|COUPLING|KINEMATIC|DISTRIBUTING|ORIENTATION|TRANSFORM|SYSTEM|(?:SOLID|SHELL|BEAM|MEMBRANE|COHESIVE|GASKET|FLUID|MASS|SPRING|DASHPOT|CONNECTOR)\\s+SECTION|BEAM\\s+GENERAL\\s+SECTION|SHELL\\s+GENERAL\\s+SECTION)$"
+        },
+        {
+          "name": "keyword.other.abaqus",
+          "match": ".+"
+        }
+      ]
+    },
+
+    "parameter": {
+      "name": "meta.parameter.abaqus",
+      "match": "([A-Za-z][A-Za-z0-9 \\-]*?)\\s*(=)\\s*([^,]*?)\\s*(?=,|$)",
+      "captures": {
+        "1": { "name": "variable.parameter.abaqus" },
+        "2": { "name": "keyword.operator.assignment.abaqus" },
+        "3": { "patterns": [{ "include": "#parameter-value" }] }
+      }
+    },
+
+    "parameter-value": {
+      "patterns": [
+        {
+          "name": "constant.numeric.abaqus",
+          "match": "(?<![A-Za-z0-9_.])[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[EeDd][+-]?\\d+)?$"
+        },
+        {
+          "name": "constant.language.boolean.abaqus",
+          "match": "(?i)\\b(?:YES|NO)$"
+        },
+        {
+          "name": "string.unquoted.parameter-value.abaqus",
+          "match": ".+"
+        }
+      ]
+    },
+
+    "flag": {
+      "name": "variable.parameter.flag.abaqus",
+      "match": "[A-Za-z][A-Za-z0-9 \\-]*?(?=\\s*(?:,|$))"
+    },
+
+    "comma": {
+      "name": "punctuation.separator.comma.abaqus",
+      "match": ","
+    },
+
+    "data-line": {
+      "name": "meta.data-line.abaqus",
+      "begin": "^(?!\\s*\\*)",
+      "end": "$",
+      "patterns": [
+        { "include": "#bc-type" },
+        { "include": "#label" },
+        { "include": "#number" },
+        { "include": "#comma" }
+      ]
+    },
+
+    "bc-type": {
+      "name": "constant.language.bc-type.abaqus",
+      "match": "(?i)\\b(?:ENCASTRE|PINNED|XSYMM|YSYMM|ZSYMM|XASYMM|YASYMM|ZASYMM)\\b"
+    },
+
+    "label": {
+      "name": "entity.name.label.abaqus",
+      "match": "[A-Za-z_][A-Za-z0-9_\\-\\.]*"
+    },
+
+    "number": {
+      "name": "constant.numeric.abaqus",
+      "match": "(?<![A-Za-z0-9_.])[+-]?(?:\\d+\\.?\\d*|\\.\\d+)(?:[EeDd][+-]?\\d+)?(?![A-Za-z0-9_])"
+    }
+  }
+}
