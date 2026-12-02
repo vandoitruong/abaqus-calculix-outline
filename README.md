@@ -80,6 +80,9 @@ https://github.com/vandoitruong/abaqus-calculix-outline/issues
 
 **vandoitruong** — [github.com/vandoitruong](https://github.com/vandoitruong)
 
+This extension was written with the help of [Claude](https://claude.com/claude-code)
+(Claude Opus 5.5 in Claude Code, by Anthropic).
+
 ## License
 
 MIT © vandoitruong
